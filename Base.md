@@ -5,9 +5,9 @@
 - mainに直接コミットは禁止とする 都度devからMRを介してMerge
 
 ### 想定Gitフロー
+
 ```mermaid 
 gitGraph
-    gitGraph
     commit id:"基盤" tag: "v1.0"
     commit id:"v1.0.0"
     branch game/game_1
