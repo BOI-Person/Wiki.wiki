@@ -36,3 +36,28 @@ gitGraph
     merge dev
     commit id:"versionCode更新 v3.0" tag: "v3.0"
 ```
+
+### 構成ルール
+
+```mermaid
+classDiagram
+    class GameBase {
+        +method1()
+        +method2()
+    }
+
+    class UtilizationSide {
+        +useMethod()
+    }
+
+    GameBase --> GameBase: Call each other
+    UtilizationSide --> GameBase: Calls
+    note "GameBase does not call\nthe utilization side.
+"
+```
+
+1. `GameBase` クラスは、`method1()` と `method2()` という2つのメソッドを持っています。
+2. `UtilizationSide` クラスは、`useMethod()` というメソッドを持っています。
+3. `GameBase` クラス同士は相互に呼び出しを行うことができます。
+4. `UtilizationSide` クラスは `GameBase` クラスを呼び出すことができます。
+5. 一方、`GameBase` クラスは `UtilizationSide` クラスを呼び出すことは禁止とします
